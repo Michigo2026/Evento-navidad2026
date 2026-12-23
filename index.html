@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Navidad 2026 — Comunidad de Anime ALL</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0b1a12;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .oculto { display: none !important; }
+
+    .pantalla {
+      display: none;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      position: relative;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .pantalla.activa { display: flex; }
+
+    /* ========== PANTALLA 1: CARTA ========== */
+    #pantalla-carta {
+      background: linear-gradient(180deg, #1a0f0a 0%, #2b1810 40%, #3a2018 100%);
+      overflow: hidden;
+    }
+    .fondo-casa {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .chimenea {
+      position: relative;
+      width: 260px;
+      height: 180px;
+      background: linear-gradient(180deg, #4a2c1a, #2b1810);
+      border-radius: 12px 12px 0 0;
+      box-shadow: inset 0 0 30px rgba(0,0,0,.6);
+    }
+    .chimenea::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -20px; right: -20px;
+      height: 24px;
+      background: linear-gradient(180deg, #6b3f23, #4a2c1a);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.5);
+    }
+    .fuego {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 120px; height: 110px;
+      background: radial-gradient(ellipse at center bottom, #fde047 0%, #f97316 40%, #dc2626 80%, transparent 100%);
+      border-radius: 50% 50% 20% 20%;
+      animation: llama 1.2s ease-in-out infinite alternate;
+      filter: blur(1px);
+    }
+    @keyframes llama {
+      0%   { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: .9; }
+      50%  { transform: translateX(-50%) scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: translateX(-50%) scale(.95) rotate(-1deg); opacity: .85; }
+    }
+    .brasas {
+      position: absolute;
+      bottom: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 12px;
+      background: radial-gradient(circle, #fbbf24, transparent 70%);
+      border-radius: 50%;
+      animation: brasas 1s ease-in-out infinite alternate;
+    }
+    @keyframes brasas { from { opacity: .6; } to { opacity: 1; } }
+
+    .marco-caramelo {
+      position: relative;
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: repeating-linear-gradient(45deg, #fff 0 10px, #dc2626 10px 20px);
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.6), 0 0 40px rgba(220,38,38,.3);
+    }
+    .carta {
+      background: #fff7ed;
+      color: #3a2018;
+      padding: 2rem 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+    .carta h1 { font-size: 1.5rem; margin-bottom: 1rem; color: #b91c1c; }
+    .carta p { margin-bottom: .8rem; font-size: .95rem; }
+    .carta .firma { font-weight: bold; color: #15803d; margin-top: 1rem; }
+
+    .particulas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn-principal {
+      margin-top: 1.5rem;
+      padding: .9rem 2rem;
+      font-size: 1.05rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(#22c55e, #15803d);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(34,197,94,.45);
+      transition: transform .2s, box-shadow .2s;
+      z-index: 3;
+    }
+    .btn-principal:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(34,197,94,.6); }
+    .btn-principal:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    .btn-secundario {
+      padding: .9rem 2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      cursor: pointer;
+      background: transparent;
+      color: #22c55e;
+      transition: all .2s;
+    }
+    .btn-secundario:hover { background: #22c55e; color: #fff; }
+
+    .btn-whatsapp {
+      display: inline-block;
+      padding: .9rem 1.6rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 12px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37,211,102,.45);
+      transition: transform .2s;
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); }
+
+    .mensaje-evento { margin-top: 1rem; color: #fca5a5; font-weight: bold; z-index: 3; }
+
+    /* ========== PANTALLA 2: REGISTRO ========== */
+    #pantalla-registro { background: linear-gradient(135deg, #0b3d2e, #14532d); }
+    .card-registro {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 2rem;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .card-registro h2 { margin-bottom: .5rem; }
+    .card-registro .sub { color: #bbf7d0; font-size: .9rem; margin-bottom: 1.5rem; }
+    .card-registro form { display: flex; flex-direction: column; text-align: left; }
+    .card-registro label { font-size: .85rem; margin-bottom: .3rem; color: #d1fae5; }
+    .card-registro input,
+    .card-registro select {
+      padding: .7rem .9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(0,0,0,.3);
+      color: #fff;
+      margin-bottom: 1rem;
+      font-size: .95rem;
+    }
+    .card-registro input:focus,
+    .card-registro select:focus { outline: 2px solid #22c55e; }
+    .card-registro select option { background: #14532d; color: #fff; }
+    .fila-telefono { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .fila-telefono select { flex: 0 0 42%; margin-bottom: 0; }
+    .fila-telefono input { flex: 1; margin-bottom: 0; }
+    .error { color: #fca5a5; font-size: .85rem; margin-top: .5rem; }
+  
+      /* ========== PANTALLA 3: RULETA ========== */
+    #pantalla-ruleta {
+      background: radial-gradient(circle at 50% 30%, #14532d 0%, #0b3d2e 60%, #061a12 100%);
+      gap: 1rem;
+    }
+    .titulo-ruleta { font-size: 1.6rem; text-shadow: 0 0 20px #fde047; margin-bottom: .3rem; }
+    .intentos { color: #bbf7d0; font-size: 1rem; font-weight: bold; margin-bottom: 1rem; }
+    .ruleta-contenedor { position: relative; width: 320px; height: 320px; margin: 1rem auto; }
+    .puntero {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #fde047;
+      filter: drop-shadow(0 0 8px #fde047);
+      z-index: 10;
+    }
+    .ruleta {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      border: 10px solid #fde047;
+      box-shadow: 0 0 0 6px #b91c1c, 0 0 30px rgba(253,224,71,.5), inset 0 0 20px rgba(0,0,0,.5);
+      background: conic-gradient(#dc2626 0deg 90deg, #16a34a 90deg 180deg, #2563eb 180deg 270deg, #6b7280 270deg 360deg);
+      transition: transform 4.5s cubic-bezier(.17,.67,.12,1);
+      will-change: transform;
+    }
+    .segmento {
+      position: absolute;
+      top: 50%; left: 50%;
+      font-weight: bold;
+      font-size: .78rem;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,.8);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .segmento[data-premio="10000"] { --rot: 45deg; transform: translate(-50%, -50%) rotate(45deg) translateY(-100px) rotate(-45deg); }
+    .segmento[data-premio="5000"]  { --rot: 135deg; transform: translate(-50%, -50%) rotate(135deg) translateY(-100px) rotate(-135deg); }
+    .segmento[data-premio="1000"]  { --rot: 225deg; transform: translate(-50%, -50%) rotate(225deg) translateY(-100px) rotate(-225deg); }
+    .segmento[data-premio="nada"]  { --rot: 315deg; transform: translate(-50%, -50%) rotate(315deg) translateY(-100px) rotate(-315deg); font-size: .68rem; }
+    .segmento.eliminado { opacity: .25; text-decoration: line-through; }
+
+    /* ========== PANTALLA 4: PREMIO ========== */
+    #pantalla-premio {
+      background: radial-gradient(circle at 50% 30%, #14532d 0%, #0b3d2e 60%, #061a12 100%);
+    }
+    .card-premio {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+    .card-premio h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #fde047;
+      text-shadow: 0 0 15px rgba(253,224,71,.6);
+    }
+    .premio-objetos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1rem 0; }
+    .objeto {
+      background: rgba(0,0,0,.35);
+      border-radius: 14px;
+      padding: 1rem;
+      min-width: 140px;
+      border: 1px solid rgba(255,255,255,.15);
+      animation: aparecerObjeto .5s ease;
+    }
+    @keyframes aparecerObjeto {
+      from { opacity: 0; transform: scale(.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .objeto-icono { font-size: 2.6rem; display: block; margin-bottom: .4rem; }
+    .objeto-nombre { font-weight: bold; font-size: .95rem; }
+    .objeto-desc { font-size: .8rem; color: #d1d5db; margin-top: .2rem; }
+    .premio-mensaje { color: #bbf7d0; font-size: .95rem; margin: 1rem 0; }
+    .premio-total { font-size: 1.2rem; font-weight: bold; color: #fde047; margin-bottom: 1rem; }
+    .advertencia {
+      background: rgba(220,38,38,.2);
+      border: 1px solid #dc2626;
+      border-radius: 10px;
+      padding: .8rem;
+      font-size: .85rem;
+      color: #fecaca;
+      margin: 1rem 0;
+    }
+    .botones-premio { display: flex; flex-direction: column; gap: .7rem; align-items: center; }
+    .botones-premio .btn-principal,
+    .botones-premio .btn-secundario,
+    .botones-premio .btn-whatsapp { width: 100%; text-align: center; }
+
+    /* Captura preview */
+    #captura-preview {
+      margin-top: 1rem;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      border: 2px solid #fde047;
+      display: none;
+    }
+
+    /* ========== PANTALLA 5: FINAL HARU ========== */
+    #pantalla-final {
+      background: #000;
+      overflow: hidden;
+      padding: 0;
+    }
+    .fuegos {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3; /* encima del fondo, detrás/delante según necesidad */
+    }
+    .final-contenido {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .haru-img {
+      max-width: 420px;
+      width: 90%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 0 40px rgba(253,224,71,.4), 0 0 80px rgba(220,38,38,.3);
+      animation: flotarHaru 3s ease-in-out infinite alternate;
+    }
+    @keyframes flotarHaru {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 600px) {
+      .carta { padding: 1.2rem; }
+      .carta h1 { font-size: 1.2rem; }
+      .chimenea { width: 200px; height: 140px; }
+      .haru-img { max-width: 100%; max-height: 82vh; }
+    }
+    @media (max-width: 400px) {
+      .ruleta-contenedor { width: 280px; height: 280px; }
+      .segmento { font-size: .7rem; }
+      .segmento[data-premio="10000"],
+      .segmento[data-premio="5000"],
+      .segmento[data-premio="1000"],
+      .segmento[data-premio="nada"] {
+        transform: translate(-50%, -50%) rotate(var(--rot)) translateY(-85px) rotate(calc(-1 * var(--rot)));
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ================= PANTALLA 1: CARTA ================= -->
+<section id="pantalla-carta" class="pantalla activa">
+  <div class="fondo-casa">
+    <div class="chimenea">
+      <div class="fuego"></div>
+      <div class="brasas"></div>
+    </div>
+    <div class="marco-caramelo">
+      <div class="carta">
+        <h1>🎄 Querida comunidad 🎄</h1>
+        <p>Este año ha sido especial gracias a cada uno de ustedes.</p>
+        <p>Gracias por compartir risas, momentos y apoyo con nosotros.</p>
+        <p>Que esta Navidad llene sus hogares de alegría, y que el 2026 llegue con salud, prosperidad y muchos sueños cumplidos.</p>
+        <p class="firma">¡Feliz Navidad y próspero Año Nuevo!</p>
+      </div>
+    </div>
+  </div>
+  <canvas id="particulas-carta" class="particulas"></canvas>
+  <button id="btn-participar" class="btn-principal">🎁 Participa por un increíble premio</button>
+  <p id="msg-evento-cerrado" class="mensaje-evento oculto">El evento ha terminado. ¡Gracias por participar!</p>
+</section>
+
+<!-- ================= PANTALLA 2: REGISTRO ================= -->
+<section id="pantalla-registro" class="pantalla">
+  <div class="card-registro">
+    <h2>📝 Regístrate para participar</h2>
+    <p class="sub">Solo necesitamos tu correo y teléfono para validar tu participación.</p>
+    <form id="form-registro">
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" required>
+
+      <label for="telefono">Teléfono</label>
+      <div class="fila-telefono">
+        <select id="codigo-pais" aria-label="Código de país">
+          <option value="+58|10" selected>🇻🇪 +58</option>
+          <option value="+52|10">🇲🇽 +52</option>
+          <option value="+57|10">🇨🇴 +57</option>
+          <option value="+54|10">🇦🇷 +54</option>
+          <option value="+56|9">🇨🇱 +56</option>
+          <option value="+51|9">🇵🇪 +51</option>
+          <option value="+593|9">🇪🇨 +593</option>
+          <option value="+591|8">🇧🇴 +591</option>
+          <option value="+595|9">🇵🇾 +595</option>
+          <option value="+598|8">🇺🇾 +598</option>
+          <option value="+34|9">🇪🇸 +34</option>
+          <option value="+1|10">🇺🇸 +1</option>
+          <option value="+1|10">🇨🇦 +1</option>
+          <option value="+55|11">🇧🇷 +55</option>
+          <option value="+39|10">🇮🇹 +39</option>
+          <option value="+33|9">🇫🇷 +33</option>
+          <option value="+49|10">🇩🇪 +49</option>
+          <option value="+44|10">🇬🇧 +44</option>
+          <option value="+81|10">🇯🇵 +81</option>
+        </select>
+        <input type="tel" id="telefono" placeholder="412 1234567" required>
+      </div>
+
+      <button type="submit" class="btn-principal">Continuar 🎁</button>
+    </form>
+    <p id="error-registro" class="error oculto"></p>
+  </div>
+</section>
+
+<!-- ================= PANTALLA 3: RULETA ================= -->
+<section id="pantalla-ruleta" class="pantalla">
+  <h2 class="titulo-ruleta">🎡 Gira la ruleta 🎡</h2>
+  <p id="intentos-restantes" class="intentos">Te quedan 3 intentos</p>
+  <div class="ruleta-contenedor">
+    <div class="ruleta" id="ruleta">
+      <div class="segmento" data-premio="10000">10.000 🎲</div>
+      <div class="segmento" data-premio="5000">5.000 🎲</div>
+      <div class="segmento" data-premio="1000">1.000 🎲</div>
+      <div class="segmento" data-premio="nada">No ganaste nada</div>
+    </div>
+    <div class="puntero"></div>
+  </div>
+  <button id="btn-girar" class="btn-principal">Girar 🎡</button>
+</section>
+
+<!-- ================= PANTALLA 4: PREMIO ================= -->
+<section id="pantalla-premio" class="pantalla">
+  <div class="card-premio" id="card-premio-captura">
+    <h2 id="premio-titulo">¡Felicidades!</h2>
+    <div id="premio-objetos" class="premio-objetos"></div>
+    <p id="premio-mensaje" class="premio-mensaje"></p>
+    <p id="premio-total" class="premio-total oculto"></p>
+    <div class="advertencia" id="advertencia-premio">
+      ⚠️ <strong>Haz captura de pantalla</strong> de este premio y envíala a AdriEP por WhatsApp.
+    </div>
+    <div class="botones-premio">
+      <button id="btn-girar-de-nuevo" class="btn-principal oculto">Girar de nuevo</button>
+      <button id="btn-terminar" class="btn-secundario oculto">Terminar evento</button>
+      <a id="btn-whatsapp" class="btn-whatsapp oculto" target="_blank" rel="noopener">📲 Enviar captura a AdriEP</a>
+    </div>
+    <img id="captura-preview" alt="Captura de tu premio">
+  </div>
+</section>
+
+<!-- ================= PANTALLA 5: FINAL HARU ================= -->
+<section id="pantalla-final" class="pantalla">
+  <canvas id="fuegos" class="fuegos"></canvas>
+  <div class="final-contenido">
+    <img id="haru-img" src="haru.png" alt="Haru" class="haru-img" onerror="if(this.src.indexOf('img/')===-1){this.src='img/haru.png';}else{this.style.display='none';}">
+  </div>
+</section>
+  
+  <script>
+  // ==========================================
+  // CONFIGURACIÓN GLOBAL
+  // ==========================================
+  const CONFIG = {
+    FECHA_FIN: new Date('2026-12-27T00:00:00'),
+    WHATSAPP_ADRIEP: '528991011134',
+    TIRADAS_MAX: 3,
+    STORAGE_KEY: 'navidad_2026_evento',
+    PREMIOS: {
+      '10000': { id: '10000', nombre: 'Canasta navideña', descripcion: 'Canasta navideña completa con todo tipo de comida y regalo', icono: '🎁', dados: 10000 },
+      '5000':  { id: '5000',  nombre: 'Saquito de regalos', descripcion: 'Saquito de regalos + pan', icono: '🛍️', dados: 5000 },
+      '1000':  { id: '1000',  nombre: 'Galletas y leches', descripcion: 'Galletas y leches', icono: '🍪', dados: 1000 },
+      'nada':  { id: 'nada',  nombre: 'No ganaste nada', descripcion: '', icono: '💨', dados: 0 },
+    },
+    PROBABILIDADES: { '10000': 5, '5000': 15, '1000': 70, 'nada': 10 },
+  };
+
+  // ==========================================
+  // STORAGE
+  // ==========================================
+  const Storage = {
+    obtener() {
+      const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    },
+    guardar(data) { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(data)); },
+    iniciar(correo, telefono) {
+      const data = {
+        registrado: true, correo, telefono,
+        tiradas: 0, premios: [], compensacion: false,
+        terminado: false, ganadorMayor: false,
+      };
+      this.guardar(data);
+      return data;
+    },
+    actualizar(cambios) {
+      const data = this.obtener();
+      if (!data) return null;
+      const nuevo = { ...data, ...cambios };
+      this.guardar(nuevo);
+      return nuevo;
+    },
+    eventoActivo() { return new Date() < CONFIG.FECHA_FIN; },
+  };
+
+  function mostrarPantalla(id) {
+    document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('activa');
+    window.scrollTo(0, 0);
+  }
+
+  // ==========================================
+  // PANTALLA 1: CARTA + PARTÍCULAS
+  // ==========================================
+  function iniciarParticulasCarta() {
+    const canvas = document.getElementById('particulas-carta');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const iconos = ['🔴', '🟡', '🟢', '⭐', '✨', '❄️', '🎄'];
+    const particulas = Array.from({ length: 35 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: 14 + Math.random() * 18,
+      speed: 0.5 + Math.random() * 1.5,
+      drift: -0.5 + Math.random() * 1,
+      icono: iconos[Math.floor(Math.random() * iconos.length)],
+      rot: Math.random() * Math.PI * 2,
+      vrot: -0.02 + Math.random() * 0.04,
+      alpha: 0.5 + Math.random() * 0.5,
+    }));
+
+    function animar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particulas.forEach(p => {
+        p.y += p.speed; p.x += p.drift; p.rot += p.vrot;
+        if (p.y > canvas.height + 30) { p.y = -30; p.x = Math.random() * canvas.width; }
+        if (p.x > canvas.width + 30) p.x = -30;
+        if (p.x < -30) p.x = canvas.width + 30;
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.font = `${p.size}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.icono, 0, 0); ctx.restore();
+      });
+      requestAnimationFrame(animar);
+    }
+    animar();
+  }
+
+  function iniciarCarta() {
+    iniciarParticulasCarta();
+    const btn = document.getElementById('btn-participar');
+    const msgCerrado = document.getElementById('msg-evento-cerrado');
+    if (!Storage.eventoActivo()) {
+      btn.disabled = true;
+      msgCerrado.classList.remove('oculto');
+    }
+    btn.addEventListener('click', () => {
+      if (!Storage.eventoActivo()) return;
+      const data = Storage.obtener();
+      if (data && data.registrado) {
+        if (data.ganadorMayor || data.terminado || data.tiradas >= CONFIG.TIRADAS_MAX) {
+          mostrarPantalla('pantalla-premio');
+          mostrarPremioFinalAcumulado();
+        } else {
+          mostrarPantalla('pantalla-ruleta');
+          iniciarRuleta();
+        }
+      } else {
+        mostrarPantalla('pantalla-registro');
+      }
+    });
+  }
+
+  // ==========================================
+  // PANTALLA 2: REGISTRO
+  // ==========================================
+  function validarCorreo(correo) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim()); }
+
+  function validarTelefono(telefono, longitudRequerida) {
+    const limpio = telefono.replace(/\D/g, '');
+    return limpio.length === longitudRequerida;
+  }
+
+  function iniciarRegistro() {
+    const form = document.getElementById('form-registro');
+    const errorEl = document.getElementById('error-registro');
+    const selectPais = document.getElementById('codigo-pais');
+    const inputTel = document.getElementById('telefono');
+
+    selectPais.addEventListener('change', () => {
+      const [, len] = selectPais.value.split('|');
+      inputTel.placeholder = len === 9 ? '412 123456' : '412 1234567';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorEl.classList.add('oculto');
+      const correo = document.getElementById('correo').value.trim();
+      const [codigo, longitud] = selectPais.value.split('|');
+      const tel = inputTel.value.trim();
+
+      if (!validarCorreo(correo)) {
+        errorEl.textContent = '⚠️ Ingresa un correo válido.';
+        errorEl.classList.remove('oculto'); return;
+      }
+      if (!validarTelefono(tel, parseInt(longitud, 10))) {
+        errorEl.textContent = `⚠️ El teléfono debe tener ${longitud} dígitos para el país seleccionado.`;
+        errorEl.classList.remove('oculto'); return;
+      }
+      const telefonoCompleto = `${codigo} ${tel.replace(/\D/g, '')}`;
+      Storage.iniciar(correo, telefonoCompleto);
+      mostrarPantalla('pantalla-ruleta');
+      iniciarRuleta();
+    });
+  }
+
+  // ==========================================
+  // PANTALLA 3: RULETA
+  // ==========================================
+  let ruletaGirando = false;
+  let rotacionActual = 0;
+  const SEGMENTOS_ANGULOS = { '10000': 45, '5000': 135, '1000': 225, 'nada': 315 };
+
+  function sortearPremio() {
+    const data = Storage.obtener();
+    const pesos = { ...CONFIG.PROBABILIDADES };
+    if (data && data.premios.length > 0) {
+      data.premios.forEach(id => { if (pesos[id] !== undefined) pesos[id] = 0; });
+    }
+    if (data && data.compensacion) pesos['nada'] = 0;
+    const total = Object.values(pesos).reduce((a, b) => a + b, 0);
+    if (total <= 0) return 'nada';
+    let r = Math.random() * total;
+    for (const [id, peso] of Object.entries(pesos)) {
+      r -= peso;
+      if (r <= 0) return id;
+    }
+    return 'nada';
+  }
+
+  function actualizarSegmentosEliminados() {
+    const data = Storage.obtener();
+    if (!data) return;
+    document.querySelectorAll('.segmento').forEach(seg => {
+      const id = seg.dataset.premio;
+      if (data.premios.includes(id) || (id === 'nada' && data.compensacion)) seg.classList.add('eliminado');
+      else seg.classList.remove('eliminado');
+    });
+  }
+
+  function actualizarIntentos() {
+    const data = Storage.obtener();
+    const restantes = CONFIG.TIRADAS_MAX - (data ? data.tiradas : 0);
+    document.getElementById('intentos-restantes').textContent =
+      restantes === 1 ? 'Te queda 1 intento' : `Te quedan ${restantes} intentos`;
+  }
+
+  function girarRuleta() {
+    if (ruletaGirando) return;
+    const data = Storage.obtener();
+    if (!data) return;
+    if (data.ganadorMayor || data.terminado || data.tiradas >= CONFIG.TIRADAS_MAX) return;
+
+    ruletaGirando = true;
+    const btn = document.getElementById('btn-girar');
+    btn.disabled = true;
+
+    const resultado = sortearPremio();
+    const anguloCentro = SEGMENTOS_ANGULOS[resultado];
+    const offset = -35 + Math.random() * 70;
+    const anguloObjetivo = 360 - anguloCentro + offset;
+    const vueltas = 5 + Math.floor(Math.random() * 3);
+    const nuevaRotacion = rotacionActual + (vueltas * 360) + ((anguloObjetivo - (rotacionActual % 360) + 360) % 360);
+
+    const ruleta = document.getElementById('ruleta');
+    ruleta.style.transform = `rotate(${nuevaRotacion}deg)`;
+    rotacionActual = nuevaRotacion;
+
+    setTimeout(() => {
+      ruletaGirando = false;
+      procesarResultado(resultado);
+    }, 4600);
+  }
+  
+      // ==========================================
+    // PANTALLA 4: PREMIO + CAPTURA AUTOMÁTICA
+    // ==========================================
+    let capturaBlobActual = null;
+
+    function procesarResultado(resultado) {
+      const data = Storage.obtener();
+      let nuevasTiradas = data.tiradas + 1;
+      let premios = [...data.premios];
+      let compensacion = data.compensacion;
+      let terminado = data.terminado;
+      let ganadorMayor = data.ganadorMayor;
+      let mensajeExtra = '';
+      const esUltimaTirada = nuevasTiradas >= CONFIG.TIRADAS_MAX;
+
+      if (resultado === 'nada') {
+        if (esUltimaTirada) {
+          compensacion = true;
+          premios.push('1000');
+          terminado = true;
+          mensajeExtra = '¡No ganaste nada en tus tiradas, pero te damos una compensación de 1.000 dados! 🎁';
+        } else {
+          const restantes = CONFIG.TIRADAS_MAX - nuevasTiradas;
+          mensajeExtra = `No ganaste nada esta vez. ¡Intenta de nuevo! Te ${restantes === 1 ? 'queda 1 intento' : `quedan ${restantes} intentos`}.`;
+        }
+      } else {
+        if (!premios.includes(resultado)) premios.push(resultado);
+        if (resultado === '10000') { ganadorMayor = true; terminado = true; }
+        if (esUltimaTirada) terminado = true;
+      }
+
+      Storage.actualizar({ tiradas: nuevasTiradas, premios, compensacion, terminado, ganadorMayor });
+
+      if (resultado === 'nada' && !esUltimaTirada) {
+        mostrarPantalla('pantalla-premio');
+        mostrarResultadoNada(mensajeExtra);
+        return;
+      }
+      mostrarPantalla('pantalla-premio');
+      mostrarPremioActual(premios, mensajeExtra);
+    }
+
+    function construirObjetoHTML(premio) {
+      return `
+        <div class="objeto">
+          <span class="objeto-icono">${premio.icono}</span>
+          <div class="objeto-nombre">${premio.nombre}</div>
+          <div class="objeto-desc">${premio.descripcion}</div>
+        </div>
+      `;
+    }
+
+    function mostrarResultadoNada(mensaje) {
+      document.getElementById('premio-titulo').textContent = '😅 No ganaste nada';
+      document.getElementById('premio-objetos').innerHTML = '';
+      document.getElementById('premio-mensaje').textContent = mensaje;
+      document.getElementById('premio-total').classList.add('oculto');
+      document.getElementById('advertencia-premio').classList.add('oculto');
+      document.getElementById('captura-preview').style.display = 'none';
+
+      const btnGirar = document.getElementById('btn-girar-de-nuevo');
+      const btnTerminar = document.getElementById('btn-terminar');
+      const btnWa = document.getElementById('btn-whatsapp');
+
+      btnGirar.classList.remove('oculto');
+      btnGirar.textContent = 'Intentar de nuevo 🎡';
+      btnGirar.onclick = () => { mostrarPantalla('pantalla-ruleta'); iniciarRuleta(); };
+
+      btnTerminar.classList.add('oculto');
+      btnWa.classList.add('oculto');
+    }
+
+    // Genera captura automática del cartón de premio
+    async function tomarCapturaPremio() {
+      const card = document.getElementById('card-premio-captura');
+      if (!card || typeof html2canvas === 'undefined') return null;
+      try {
+        const canvas = await html2canvas(card, {
+          backgroundColor: '#0b3d2e',
+          scale: 2,
+          useCORS: true,
+        });
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        capturaBlobActual = blob;
+        const url = URL.createObjectURL(blob);
+        const preview = document.getElementById('captura-preview');
+        preview.src = url;
+        preview.style.display = 'block';
+        return blob;
+      } catch (err) {
+        console.error('Error al generar captura:', err);
+        return null;
+      }
+    }
+
+    // Envío con captura automática: descarga la imagen y abre WhatsApp con texto
+    async function enviarConCaptura() {
+      const data = Storage.obtener();
+      const premiosIds = data ? data.premios : [];
+      const total = premiosIds.reduce((acc, id) => acc + (CONFIG.PREMIOS[id]?.dados || 0), 0);
+      const nombres = premiosIds.map(id => CONFIG.PREMIOS[id]?.nombre).filter(Boolean).join(', ');
+      const mensaje = encodeURIComponent(
+        `¡Hola AdriEP! 🎄 Participé en el evento de Navidad 2026 y gané: ${nombres} (Total: ${total.toLocaleString()} dados). Te adjunto mi captura automática del premio.`
+      );
+
+      // Asegura captura
+      if (!capturaBlobActual) await tomarCapturaPremio();
+
+      // Descarga automática de la captura para que el usuario la adjunte
+      if (capturaBlobActual) {
+        const url = URL.createObjectURL(capturaBlobActual);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `premio-navidad-2026-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+
+      // Abrir WhatsApp con mensaje
+      window.open(`https://wa.me/${CONFIG.WHATSAPP_ADRIEP}?text=${mensaje}`, '_blank');
+    }
+
+    function mostrarPremioActual(premiosIds, mensajeExtra = '') {
+      const data = Storage.obtener();
+      document.getElementById('premio-titulo').textContent = '🎉 ¡Felicidades!';
+      const contenedor = document.getElementById('premio-objetos');
+      contenedor.innerHTML = '';
+
+      let totalDados = 0;
+      premiosIds.forEach(id => {
+        const p = CONFIG.PREMIOS[id];
+        if (p) {
+          contenedor.innerHTML += construirObjetoHTML(p);
+          totalDados += p.dados;
+        }
+      });
+
+      document.getElementById('premio-mensaje').textContent =
+        mensajeExtra || 'Recuerda hacer captura de pantalla y enviarla a AdriEP.';
+
+      const totalEl = document.getElementById('premio-total');
+      if (premiosIds.length > 1) {
+        totalEl.textContent = `Total acumulado: ${totalDados.toLocaleString()} dados 🎲`;
+        totalEl.classList.remove('oculto');
+      } else {
+        totalEl.classList.add('oculto');
+      }
+
+      document.getElementById('advertencia-premio').classList.remove('oculto');
+
+      const btnGirar = document.getElementById('btn-girar-de-nuevo');
+      const btnTerminar = document.getElementById('btn-terminar');
+      const btnWa = document.getElementById('btn-whatsapp');
+
+      const puedeSeguir = !data.terminado && !data.ganadorMayor && data.tiradas < CONFIG.TIRADAS_MAX;
+
+      // Tomar captura automática tras renderizar
+      capturaBlobActual = null;
+      setTimeout(() => { tomarCapturaPremio(); }, 300);
+
+      if (puedeSeguir) {
+        btnGirar.classList.remove('oculto');
+        const restantes = CONFIG.TIRADAS_MAX - data.tiradas;
+        btnGirar.textContent = `Girar de nuevo (${restantes} ${restantes === 1 ? 'intento' : 'intentos'}) 🎡`;
+        btnGirar.onclick = () => { mostrarPantalla('pantalla-ruleta'); iniciarRuleta(); };
+        btnTerminar.classList.add('oculto');
+        btnWa.classList.add('oculto');
+      } else {
+        btnGirar.classList.add('oculto');
+        btnTerminar.classList.remove('oculto');
+        btnTerminar.onclick = () => { mostrarPantalla('pantalla-final'); iniciarFinal(); };
+        btnWa.classList.remove('oculto');
+        btnWa.onclick = (e) => { e.preventDefault(); enviarConCaptura(); };
+      }
+    }
+
+    function mostrarPremioFinalAcumulado() {
+      const data = Storage.obtener();
+      if (!data) return;
+      if (data.premios.length > 0) {
+        mostrarPremioActual(data.premios, data.compensacion
+          ? '¡Recibiste una compensación de 1.000 dados por no ganar en tus tiradas! 🎁'
+          : '');
+      } else {
+        mostrarPantalla('pantalla-final');
+        iniciarFinal();
+      }
+    }
+
+    function iniciarRuleta() {
+      actualizarIntentos();
+      actualizarSegmentosEliminados();
+      const btn = document.getElementById('btn-girar');
+      btn.disabled = false;
+      btn.onclick = girarRuleta;
+    }
+
+    // ==========================================
+    // PANTALLA 5: FINAL HARU + FUEGOS INTENSOS
+    // ==========================================
+    function iniciarFuegosArtificiales() {
+      const canvas = document.getElementById('fuegos');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const colores = ['#ef4444', '#fde047', '#22c55e', '#3b82f6', '#a855f7', '#f97316', '#ec4899', '#06b6d4'];
+      let particulasFuego = [];
+      let chispas = [];
+
+      function crearExplosion(x, y) {
+        const colorBase = colores[Math.floor(Math.random() * colores.length)];
+        const cantidad = 90 + Math.floor(Math.random() * 70);
+        for (let i = 0; i < cantidad; i++) {
+          const angulo = Math.random() * Math.PI * 2;
+          const velocidad = 2 + Math.random() * 6;
+          particulasFuego.push({
+            x, y,
+            vx: Math.cos(angulo) * velocidad,
+            vy: Math.sin(angulo) * velocidad,
+            vida: 1,
+            decaimiento: 0.012 + Math.random() * 0.015,
+            color: i % 3 === 0 ? '#fff' : colorBase,
+            size: 2 + Math.random() * 3,
+            trail: [],
+          });
+        }
+        // Chispas centrales brillantes
+        for (let i = 0; i < 15; i++) {
+          const angulo = Math.random() * Math.PI * 2;
+          const velocidad = 0.5 + Math.random() * 2;
+          chispas.push({
+            x, y,
+            vx: Math.cos(angulo) * velocidad,
+            vy: Math.sin(angulo) * velocidad,
+            vida: 1,
+            decaimiento: 0.03 + Math.random() * 0.02,
+            size: 1 + Math.random() * 2,
+          });
+        }
+      }
+
+      // Lanzar varias explosiones al inicio y luego continuas
+      setTimeout(() => {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            crearExplosion(
+              canvas.width * (0.1 + Math.random() * 0.8),
+              canvas.height * (0.1 + Math.random() * 0.5)
+            );
+          }, i * 250);
+        }
+      }, 300);
+
+      setInterval(() => {
+        const x = canvas.width * (0.1 + Math.random() * 0.8);
+        const y = canvas.height * (0.1 + Math.random() * 0.5);
+        crearExplosion(x, y);
+      }, 550);
+
+      function animar() {
+        // Estela más larga
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Partículas principales con estela
+        particulasFuego.forEach(p => {
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 4) p.trail.shift();
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.07;
+          p.vx *= 0.99;
+          p.vida -= p.decaimiento;
+
+          const alpha = Math.max(p.vida, 0);
+          ctx.globalAlpha = alpha * 0.6;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.size * 0.6;
+          ctx.beginPath();
+          if (p.trail.length > 1) {
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let i = 1; i < p.trail.length; i++) ctx.lineTo(p.trail[i].x, p.trail[i].y);
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Chispas brillantes
+        chispas.forEach(c => {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vida -= c.decaimiento;
+          ctx.globalAlpha = Math.max(c.vida, 0);
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.globalAlpha = 1;
+        particulasFuego = particulasFuego.filter(p => p.vida > 0);
+        chispas = chispas.filter(c => c.vida > 0);
+        requestAnimationFrame(animar);
+      }
+      animar();
+    }
+
+    function iniciarFinal() {
+      iniciarFuegosArtificiales();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      iniciarCarta();
+      iniciarRegistro();
+    });
+  </script>
+</body>
+</html>
